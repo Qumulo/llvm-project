@@ -618,7 +618,7 @@ void UnwrappedLineParser::calculateBraceTypes(bool ExpectClassBody) {
       LBraceStack.pop_back();
       break;
     case tok::identifier:
-      if (Tok->isNot(TT_StatementMacro))
+      if (Tok->isNoneOf(TT_ForEachMacro, TT_StatementMacro))
         break;
       [[fallthrough]];
     case tok::at:

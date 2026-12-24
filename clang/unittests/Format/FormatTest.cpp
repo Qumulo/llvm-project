@@ -2479,6 +2479,18 @@ TEST_F(FormatTest, ForEachLoops) {
                "}",
                Style);
 
+  // A block whose only statement is a foreach macro is not a braced list.
+  verifyFormat("void f() {\n"
+               "  run(^(int x) {\n"
+               "    foreach (Item *item, itemlist) {\n"
+               "      run(^(int y) {\n"
+               "        g(y);\n"
+               "        h(y);\n"
+               "      });\n"
+               "    }\n"
+               "  });\n"
+               "}");
+
   // As function-like macros.
   verifyFormat("#define foreach(x, y)\n"
                "#define Q_FOREACH(x, y)\n"
